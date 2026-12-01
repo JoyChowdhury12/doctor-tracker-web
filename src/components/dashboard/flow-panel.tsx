@@ -18,7 +18,7 @@ function TrendNote({ trend }: { trend: Trend }) {
     <span className={cn('inline-flex items-center gap-1 font-medium', up ? 'text-stable' : 'text-critical')}>
       <Icon className="size-3.5" aria-hidden />
       {up ? 'Up' : 'Down'} {pct}
-      <span className="font-normal text-ink-3">vs previous period</span>
+      <span className="hidden font-normal text-ink-3 sm:inline">vs previous period</span>
     </span>
   );
 }
