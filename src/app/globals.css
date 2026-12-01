@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────────────────────
+   Doctor Tracker tokens
+   Pine sidebar, cool clinical canvas, scrub-teal actions.
+   Condition colours are reused everywhere a patient appears.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --pine: #0f3d35;
+  --pine-2: #15493f;
+  --pine-3: #1e5a4f;
+  --canvas: #f2f6f4;
+  --surface: #ffffff;
+  --line: #dbe4e0;
+  --line-strong: #c4d1cc;
+  --ink: #17302b;
+  --ink-2: #4b5f5a;
+  --ink-3: #7a8b86;
+  --teal: #1f8a70;
+  --teal-strong: #17705b;
+  --teal-soft: #e3f2ed;
+
+  --c-critical: #d64545;
+  --c-observation: #c98a12;
+  --c-recovering: #3b7dc4;
+  --c-stable: #1f8a70;
+  --c-discharged: #8e7cc3;
+}
+
+@theme inline {
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-pine: var(--pine);
+  --color-pine-2: var(--pine-2);
+  --color-pine-3: var(--pine-3);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-teal: var(--teal);
+  --color-teal-strong: var(--teal-strong);
+  --color-teal-soft: var(--teal-soft);
+  --color-critical: var(--c-critical);
+  --color-observation: var(--c-observation);
+  --color-recovering: var(--c-recovering);
+  --color-stable: var(--c-stable);
+  --color-discharged: var(--c-discharged);
+
+  /* Radius scales with element size: chips < inputs < panels */
+  --radius-field: 0.5rem;
+  --radius-panel: 0.875rem;
+
+  --animate-draw: draw 1.8s ease-out 0.2s both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Recharts: keep focus outlines off the SVG surface */
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes pop-in {
+  from { transform: translate(-50%, -48%) scale(0.97); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+@keyframes pop-down {
+  from { transform: translateY(-4px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
