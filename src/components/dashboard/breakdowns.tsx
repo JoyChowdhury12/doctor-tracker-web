@@ -82,7 +82,7 @@ export function BySpecialization({ data }: { data?: DashboardData }) {
 
 export function AgeGroups({ data }: { data?: DashboardData }) {
   return (
-    <Panel>
+    <Panel className="min-w-0">
       <PanelHeader title="Age groups" description="All patients by age" />
       <div className="h-56 px-2 pt-3 pb-3">
         {!data ? (
@@ -115,7 +115,7 @@ export function GenderSplit({ data }: { data?: DashboardData }) {
     .filter((r) => r.count > 0);
 
   return (
-    <Panel>
+    <Panel className="min-w-0">
       <PanelHeader title="Gender" description="Share of all patients" />
       <div className="px-5 pt-5 pb-5">
         {!data ? (

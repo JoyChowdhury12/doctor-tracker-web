@@ -69,6 +69,13 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Safety net: the page itself never scrolls sideways on phones.
+   (clip, unlike hidden, doesn't break position: sticky.) */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--canvas);
   color: var(--ink);

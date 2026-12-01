@@ -58,21 +58,21 @@ export function DashboardView() {
           </Button>
         </div>
       ) : (
-        <div className="flex flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5">
           <FlowPanel data={data} loading={isFetching} />
           <TriageBand data={data} />
-          <div className="grid gap-5 lg:grid-cols-5">
-            <div className="lg:col-span-3 h-full">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
+            <div className="min-w-0 lg:col-span-3">
               <PatientsPerDoctor data={data} />
             </div>
-            <div className="lg:col-span-2 h-full">
+            <div className="min-w-0 lg:col-span-2">
               <BySpecialization data={data} />
             </div>
           </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             <AgeGroups data={data} />
             <GenderSplit data={data} />
-            <div className="md:col-span-2 xl:col-span-1">
+            <div className="min-w-0 md:col-span-2 xl:col-span-1">
               <RecentAdmissions data={data} />
             </div>
           </div>
