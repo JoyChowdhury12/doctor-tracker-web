@@ -152,7 +152,7 @@ export function PatientForm({ open, onOpenChange, patient, fixedDoctor }: Props)
                 <span
                   className={cn(
                     'inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-[13px] text-ink-2 transition-colors peer-checked:font-medium peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-teal/40 hover:border-ink-3',
-                    'peer-checked:border-[var(--chip)] peer-checked:bg-[color-mix(in_srgb,var(--chip)_12%,white)]',
+                    'peer-checked:border-[var(--chip)] peer-checked:bg-[color-mix(in_srgb,var(--chip)_12%,var(--surface))]',
                   )}
                   style={{ '--chip': c.color } as React.CSSProperties}
                 >

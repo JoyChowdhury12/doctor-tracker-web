@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ─────────────────────────────────────────────────────────────
    Doctor Tracker tokens
    Pine sidebar, cool clinical canvas, scrub-teal actions.
@@ -25,6 +27,44 @@
   --c-recovering: #3b7dc4;
   --c-stable: #1f8a70;
   --c-discharged: #8e7cc3;
+
+  /* Gender split (not a status, so not from the condition palette) */
+  --c-alt: #1e5a4f;
+  /* Selected state for segmented controls / current page */
+  --emph: #0f3d35;
+  --shadow: 15 61 53;
+
+  color-scheme: light;
+}
+
+/* Dark theme: same structure, re-stepped for a dark surface.
+   Condition colours validated for colour-vision deficiency against #13231f. */
+.dark {
+  --pine: #0a1a17;
+  --pine-2: #12302a;
+  --pine-3: #1a3f37;
+  --canvas: #0d1916;
+  --surface: #13231f;
+  --line: #22362f;
+  --line-strong: #31493f;
+  --ink: #e3ede9;
+  --ink-2: #a8bab4;
+  --ink-3: #7e928c;
+  --teal: #2a9c7b;
+  --teal-strong: #36b28e;
+  --teal-soft: #173a31;
+
+  --c-critical: #dc4a5a;
+  --c-observation: #c2941c;
+  --c-recovering: #5590d6;
+  --c-stable: #2a9c7b;
+  --c-discharged: #9a7fe0;
+
+  --c-alt: #7fd4b9;
+  --emph: #2a9c7b;
+  --shadow: 0 0 0;
+
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -48,6 +88,7 @@
   --color-recovering: var(--c-recovering);
   --color-stable: var(--c-stable);
   --color-discharged: var(--c-discharged);
+  --color-emph: var(--emph);
 
   /* Radius scales with element size: chips < inputs < panels */
   --radius-field: 0.5rem;
@@ -114,6 +155,24 @@ body {
   from { transform: translate(-50%, -48%) scale(0.97); opacity: 0; }
   to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 }
+/* Dashboard entrance: bars grow from their baseline, once, together */
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.animate-grow-x {
+  transform-origin: left center;
+  animation: grow-x 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Theme switch: the new theme is revealed as a circle from the toggle
+   (the clip-path animation itself is started from JS in lib/theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @keyframes pop-down {
   from { transform: translateY(-4px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }

@@ -28,7 +28,7 @@ export function Avatar({ name, size = 'md' }: { name: string; size?: 'sm' | 'md'
         size === 'md' && 'size-9 text-[13px]',
         size === 'lg' && 'size-14 text-lg',
       )}
-      style={{ color: tint, backgroundColor: `color-mix(in srgb, ${tint} 14%, white)` }}
+      style={{ color: tint, backgroundColor: `color-mix(in srgb, ${tint} 14%, var(--surface))` }}
     >
       {initials(name)}
     </span>

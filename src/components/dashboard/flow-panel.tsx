@@ -4,6 +4,7 @@ import { format, parseISO } from 'date-fns';
 import { TrendingDown, TrendingUp } from 'lucide-react';
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { DashboardData, Trend } from '@/lib/types';
+import { useCountUp } from '@/lib/hooks/use-count-up';
 import { cn, formatNumber } from '@/lib/utils';
 import { Panel, Skeleton } from '../ui/misc';
 
@@ -23,11 +24,14 @@ function TrendNote({ trend }: { trend: Trend }) {
   );
 }
 
-function Kpi({ label, value, note }: { label: string; value: string; note: React.ReactNode }) {
+function Kpi({ label, value, note }: { label: string; value: number; note: React.ReactNode }) {
+  const shown = useCountUp(value);
   return (
     <div className="min-w-0 px-5 py-4 sm:py-5">
       <dt className="text-[13px] text-ink-2">{label}</dt>
-      <dd className="mt-1 text-[32px] leading-none font-semibold tracking-[-0.03em] text-ink">{value}</dd>
+      <dd className="mt-1 text-[32px] leading-none font-semibold tracking-[-0.03em] text-ink" aria-label={formatNumber(value)}>
+        {formatNumber(Math.round(shown))}
+      </dd>
       <dd className="mt-2 text-xs leading-snug text-ink-3 lg:truncate">{note}</dd>
     </div>
   );
@@ -48,7 +52,7 @@ function FlowTooltip({ active, payload, granularity }: { active?: boolean; paylo
   if (!active || !payload?.length) return null;
   const row = payload[0].payload;
   return (
-    <div className="rounded-[var(--radius-field)] border border-line bg-surface px-3 py-2.5 text-[13px] shadow-[0_8px_24px_-8px_rgba(15,61,53,0.25)]">
+    <div className="rounded-[var(--radius-field)] border border-line bg-surface px-3 py-2.5 text-[13px] shadow-[0_8px_24px_-8px_rgb(var(--shadow)/0.25)]">
       <p className="font-medium text-ink">{bucketLabel(row.date, granularity, true)}</p>
       <p className="mt-1.5 flex items-center gap-2 text-ink-2">
         <span className="size-2 rounded-full bg-teal" /> Admitted <span className="ml-auto pl-4 font-medium text-ink">{row.patients}</span>
@@ -88,12 +92,12 @@ export function FlowPanel({ data, loading }: { data?: DashboardData; loading: bo
   return (
     <Panel className={cn('transition-opacity', loading && 'opacity-60')}>
       <dl className="grid grid-cols-2 divide-line border-b border-line lg:grid-cols-4 lg:divide-x [&>div:nth-child(odd)]:border-r [&>div:nth-child(odd)]:border-line lg:[&>div:nth-child(odd)]:border-r-0 [&>div:nth-child(-n+2)]:border-b [&>div:nth-child(-n+2)]:border-line lg:[&>div:nth-child(-n+2)]:border-b-0">
-        <Kpi label="Doctors" value={formatNumber(totals.doctors)} note={`${totals.newDoctors.current} joined in the ${period}`} />
-        <Kpi label="Patients" value={formatNumber(totals.patients)} note={`${totals.avgPatientsPerDoctor} per doctor on average`} />
-        <Kpi label={`Admitted, ${period}`} value={formatNumber(totals.newPatients.current)} note={<TrendNote trend={totals.newPatients} />} />
+        <Kpi label="Doctors" value={totals.doctors} note={`${totals.newDoctors.current} joined in the ${period}`} />
+        <Kpi label="Patients" value={totals.patients} note={`${totals.avgPatientsPerDoctor} per doctor on average`} />
+        <Kpi label={`Admitted, ${period}`} value={totals.newPatients.current} note={<TrendNote trend={totals.newPatients} />} />
         <Kpi
           label="Critical right now"
-          value={formatNumber(totals.critical)}
+          value={totals.critical}
           note={totals.patients ? `${((totals.critical / totals.patients) * 100).toFixed(1)}% of all patients` : '—'}
         />
       </dl>
@@ -131,8 +135,8 @@ export function FlowPanel({ data, loading }: { data?: DashboardData; loading: bo
               />
               <YAxis allowDecimals={false} tick={{ fill: 'var(--ink-3)', fontSize: 12 }} tickLine={false} axisLine={false} width={44} />
               <Tooltip content={<FlowTooltip granularity={range.granularity} />} cursor={{ stroke: 'var(--ink-3)', strokeWidth: 1 }} />
-              <Area type="monotone" dataKey="patients" stroke="var(--teal)" strokeWidth={2} fill="url(#flowFill)" activeDot={{ r: 5, strokeWidth: 2, stroke: '#fff' }} />
-              <Line type="monotone" dataKey="critical" stroke="var(--c-critical)" strokeWidth={2} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }} />
+              <Area type="monotone" dataKey="patients" stroke="var(--teal)" strokeWidth={2} fill="url(#flowFill)" activeDot={{ r: 5, strokeWidth: 2, stroke: 'var(--surface)' }} />
+              <Line type="monotone" dataKey="critical" stroke="var(--c-critical)" strokeWidth={2} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--surface)' }} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>

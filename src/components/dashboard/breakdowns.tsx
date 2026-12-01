@@ -8,7 +8,7 @@ import { Avatar, ConditionBadge, Panel, PanelHeader, Skeleton } from '../ui/misc
 
 const BarTooltip = ({ active, payload, label, unit }: { active?: boolean; payload?: { value: number }[]; label?: string; unit: string }) =>
   active && payload?.length ? (
-    <div className="rounded-[var(--radius-field)] border border-line bg-surface px-3 py-2 text-[13px] shadow-[0_8px_24px_-8px_rgba(15,61,53,0.25)]">
+    <div className="rounded-[var(--radius-field)] border border-line bg-surface px-3 py-2 text-[13px] shadow-[0_8px_24px_-8px_rgb(var(--shadow)/0.25)]">
       <p className="text-ink-2">{label}</p>
       <p className="font-semibold text-ink">
         {formatNumber(payload[0].value)} {unit}
@@ -27,7 +27,7 @@ export function PatientsPerDoctor({ data }: { data?: DashboardData }) {
           <div className="space-y-3">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-7" />)}</div>
         ) : (
           <ol className="space-y-1">
-            {data.patientsPerDoctor.map((d) => {
+            {data.patientsPerDoctor.map((d, i) => {
               const max = data.patientsPerDoctor[0]?.patients || 1;
               return (
                 <li key={d.doctorId}>
@@ -37,7 +37,7 @@ export function PatientsPerDoctor({ data }: { data?: DashboardData }) {
                       <span className="block truncate text-xs text-ink-3">{d.specialization}</span>
                     </span>
                     <span className="h-2.5 overflow-hidden" aria-hidden>
-                      <span className="block h-full rounded-r-[4px] bg-teal transition-[width] duration-500" style={{ width: `${(d.patients / max) * 100}%` }} />
+                      <span className="animate-grow-x block h-full rounded-r-[4px] bg-teal transition-[width] duration-500" style={{ width: `${(d.patients / max) * 100}%`, animationDelay: `${i * 40}ms` }} />
                     </span>
                     <span className="w-8 text-right text-[13px] font-semibold text-ink tabular-nums">{d.patients}</span>
                   </Link>
@@ -108,7 +108,7 @@ export function AgeGroups({ data }: { data?: DashboardData }) {
 export function GenderSplit({ data }: { data?: DashboardData }) {
   const total = data?.byGender.reduce((s, g) => s + g.count, 0) || 1;
   const order = ['female', 'male', 'other'] as const;
-  const shades: Record<string, string> = { female: 'var(--teal)', male: 'var(--pine-3)', other: '#7fd4b9' };
+  const shades: Record<string, string> = { female: 'var(--teal)', male: 'var(--c-alt)', other: 'var(--ink-3)' };
   const labels: Record<string, string> = { female: 'Female', male: 'Male', other: 'Other' };
   const rows = order
     .map((g) => ({ gender: g, count: data?.byGender.find((x) => x.gender === g)?.count ?? 0 }))

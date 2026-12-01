@@ -70,7 +70,7 @@ function Trigger({ label, summary, active, ...props }: { label: string; summary?
 }
 
 const popoverContent =
-  'z-50 min-w-56 rounded-[var(--radius-field)] border border-line bg-surface p-1.5 shadow-[0_12px_32px_-12px_rgba(15,61,53,0.3)] data-[state=open]:animate-[pop-down_120ms_ease-out]';
+  'z-50 min-w-56 rounded-[var(--radius-field)] border border-line bg-surface p-1.5 shadow-[0_12px_32px_-12px_rgb(var(--shadow)/0.3)] data-[state=open]:animate-[pop-down_120ms_ease-out]';
 
 /* ───────────── Multi-select (checkbox list) ───────────── */
 

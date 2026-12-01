@@ -92,7 +92,11 @@ export function useDeleteDoctor() {
         queryKey: qk.doctors.all,
         predicate: (q) => !(q.queryKey[1] === 'detail' && q.queryKey[2] === id),
       });
-      qc.invalidateQueries({ queryKey: qk.patients.all });
+      // …and skip the deleted doctor's own patient list
+      qc.invalidateQueries({
+        queryKey: qk.patients.all,
+        predicate: (q) => (q.queryKey[2] as { scope?: string } | undefined)?.scope !== id,
+      });
       qc.invalidateQueries({ queryKey: ['dashboard'] });
     },
   });

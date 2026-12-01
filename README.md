@@ -41,6 +41,12 @@ Doctor Tracker gives a clinic's admin staff one secure place to keep doctor reco
 - List every patient. Edit and delete inline.
 - Search (name, diagnosis, phone, email), and filter by condition, doctor (searchable picker), admission date range, age band, gender and blood group. Sort and paginate.
 
+**Dark mode & motion**
+- Light and dark themes. The app follows your device setting by default; the sun/moon toggle (sidebar, mobile header, sign-in page) overrides it and is remembered. The theme is applied before first paint, so there's no white flash.
+- Switching theme plays a circular reveal from the toggle (View Transitions API, with an instant fallback).
+- On the dashboard, KPI numbers count up and bars grow from their baseline when data loads or the range changes.
+- All motion is disabled for users who enable "reduce motion" on their device.
+
 **UX details**
 - Filters, search, sort and page are all in the URL, so views can be shared and bookmarked and the Back button works.
 - Search is debounced (300 ms). The previous page stays on screen while the next one loads, and the next page is prefetched.
@@ -190,6 +196,7 @@ On top of that, `src/proxy.ts` (Next 16's renamed middleware) runs before any pa
 
 - **One colour vocabulary.** Each patient condition has one colour (critical coral, under-observation amber, recovering blue, stable teal, discharged lavender). It's used for the dashboard band, badges, filter options, the doctor's caseload bar and the form's condition chips. The palette was checked with a colour-vision-deficiency validator. Colour is never the only signal: every swatch sits next to a text label.
 - **The dashboard opens with the data, not with cards.** The KPIs sit in the header of the admissions chart they summarise.
+- The dark theme is a re-stepped palette, not an inverted one: the condition colours were re-validated against the dark surface for contrast and colour-vision deficiency.
 - Borders instead of drop shadows. The corner radius scales with element size. Numbers are right-aligned in tables.
 
 ---

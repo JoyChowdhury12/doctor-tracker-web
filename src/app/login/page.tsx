@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { Logo } from '@/components/shell/app-shell';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { LoginForm } from './login-form';
 
 export const metadata: Metadata = { title: 'Sign in' };
@@ -35,9 +36,10 @@ export default function LoginPage() {
         </svg>
       </aside>
 
-      <main className="flex flex-col justify-center px-6 py-12 sm:px-12">
+      <main className="relative flex flex-col justify-center px-6 py-12 sm:px-12">
+        <ThemeToggle tone="onLight" className="absolute top-5 right-5" />
         <div className="mx-auto w-full max-w-sm">
-          <Logo className="mb-10 text-pine lg:hidden" />
+          <Logo className="mb-10 text-ink lg:hidden" />
           <h2 className="text-2xl font-semibold tracking-[-0.015em] text-ink">Sign in</h2>
           <p className="mt-1.5 text-sm text-ink-2">Use your admin account to open the portal.</p>
           <Suspense>

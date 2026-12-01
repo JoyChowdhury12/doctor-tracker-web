@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from '../theme-toggle';
 import { DesktopNav, MobileNav, UserMenu } from './nav';
 
 export function Logo({ className }: { className?: string }) {
@@ -26,8 +27,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Suspense fallback={<DesktopNav static />}>
           <DesktopNav />
         </Suspense>
-        <div className="mt-auto border-t border-white/10 pt-3">
-          <UserMenu />
+        <div className="mt-auto flex items-center gap-1 border-t border-white/10 pt-3">
+          <div className="min-w-0 flex-1">
+            <UserMenu />
+          </div>
+          <ThemeToggle />
         </div>
       </aside>
 
@@ -35,7 +39,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Link href="/">
           <Logo />
         </Link>
-        <UserMenu compact />
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <UserMenu compact />
+        </div>
       </header>
 
       <main className="mx-auto max-w-[1400px] px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:pt-10 lg:pb-12">{children}</main>

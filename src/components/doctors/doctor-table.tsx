@@ -27,7 +27,7 @@ function RowMenu({ doctor, onEdit, onDelete }: { doctor: Doctor } & Pick<Props, 
         <MoreHorizontal className="size-4" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content align="end" sideOffset={4} onClick={(e) => e.stopPropagation()} className="z-50 min-w-44 rounded-[var(--radius-field)] border border-line bg-surface p-1.5 shadow-[0_12px_32px_-12px_rgba(15,61,53,0.3)]">
+        <DropdownMenu.Content align="end" sideOffset={4} onClick={(e) => e.stopPropagation()} className="z-50 min-w-44 rounded-[var(--radius-field)] border border-line bg-surface p-1.5 shadow-[0_12px_32px_-12px_rgb(var(--shadow)/0.3)]">
           <DropdownMenu.Item asChild className="flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-sm text-ink outline-none data-[highlighted]:bg-canvas">
             <Link href={`/doctors/${doctor._id}`}>
               <UserRound className="size-4 text-ink-3" /> View patients

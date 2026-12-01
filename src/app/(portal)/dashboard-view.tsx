@@ -40,7 +40,7 @@ export function DashboardView() {
                 onClick={() => setState({ range: r.value })}
                 className={cn(
                   'rounded-[6px] px-3 py-1.5 text-[13px] font-medium transition-colors',
-                  range === r.value ? 'bg-pine text-white' : 'text-ink-2 hover:text-ink',
+                  range === r.value ? 'bg-emph text-white' : 'text-ink-2 hover:text-ink',
                 )}
               >
                 {r.label}

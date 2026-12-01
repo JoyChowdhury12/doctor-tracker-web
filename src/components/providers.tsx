@@ -4,8 +4,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Toaster } from 'sonner';
 import { ApiError } from '@/lib/api';
+import { useTheme } from '@/lib/theme';
 
 export function Providers({ children }: { children: React.ReactNode }) {
+  const theme = useTheme();
   const [client] = useState(
     () =>
       new QueryClient({
@@ -27,6 +29,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={client}>
       {children}
       <Toaster
+        theme={theme}
         position="bottom-right"
         toastOptions={{
           classNames: {

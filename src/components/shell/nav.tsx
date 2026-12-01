@@ -102,7 +102,7 @@ export function UserMenu({ compact }: { compact?: boolean }) {
           side={compact ? 'bottom' : 'top'}
           align={compact ? 'end' : 'start'}
           sideOffset={8}
-          className="z-50 min-w-52 rounded-[var(--radius-field)] border border-line bg-surface p-1.5 shadow-[0_12px_32px_-12px_rgba(15,61,53,0.3)]"
+          className="z-50 min-w-52 rounded-[var(--radius-field)] border border-line bg-surface p-1.5 shadow-[0_12px_32px_-12px_rgb(var(--shadow)/0.3)]"
         >
           {compact && user && <div className="border-b border-line px-2.5 pt-1 pb-2 text-xs text-ink-3">{user.email}</div>}
           <DropdownMenu.Item

@@ -67,7 +67,7 @@ export function Pagination({ meta, onPageChange, onLimitChange, noun }: Props) {
               key={p}
               onClick={() => onPageChange(p)}
               aria-current={p === meta.page ? 'page' : undefined}
-              className={cn(btn, p === meta.page ? 'bg-pine text-white' : 'text-ink-2 hover:bg-canvas')}
+              className={cn(btn, p === meta.page ? 'bg-emph text-white' : 'text-ink-2 hover:bg-canvas')}
             >
               {p}
             </button>

@@ -24,7 +24,7 @@ export function TriageBand({ data }: { data?: DashboardData }) {
         <p className="text-[13px] text-ink-3">{formatNumber(data.totals.patients)} patients in total</p>
       </div>
 
-      <div className="mt-4 flex h-4 gap-[2px] overflow-hidden rounded-[4px]" role="img" aria-label={rows.map((r) => `${r.label}: ${r.count}`).join(', ')}>
+      <div className="animate-grow-x mt-4 flex h-4 gap-[2px] overflow-hidden rounded-[4px]" role="img" aria-label={rows.map((r) => `${r.label}: ${r.count}`).join(', ')}>
         {rows
           .filter((r) => r.count > 0)
           .map((r) => (
