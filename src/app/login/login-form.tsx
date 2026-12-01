@@ -69,7 +69,7 @@ export function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="mt-4 flex flex-col gap-3 sm:mt-6 sm:gap-3.5 lg:mt-8 lg:gap-4" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="mt-8 flex flex-col gap-4" noValidate>
       {error && (
         <div role="alert" className="rounded-[var(--radius-field)] border border-critical/30 bg-critical/8 px-3.5 py-2.5 text-sm text-critical">
           {error}
@@ -96,7 +96,7 @@ export function LoginForm() {
         )}
       </Field>
 
-      <Button type="submit" loading={formState.isSubmitting} className="mt-1 h-11 w-full justify-center sm:mt-2">
+      <Button type="submit" loading={formState.isSubmitting} className="mt-2 h-11 w-full justify-center">
         Sign in
       </Button>
 
@@ -110,24 +110,20 @@ export function LoginForm() {
         {serverState === 'waking' && 'Waking the server up. This can take up to a minute on free hosting.'}
       </p>
 
-      {/* Phone: one compact row. Desktop: roomier block. */}
-      <div className="flex items-center justify-between gap-3 rounded-[var(--radius-field)] border border-dashed border-line-strong px-3 py-2.5 text-[12px] text-ink-2 sm:mt-2 sm:block sm:px-3.5 sm:py-3 sm:text-[13px]">
-        <div className="min-w-0">
-          <p className="font-medium text-ink">Demo account</p>
-          {/* Never truncate the credentials; wrap between email and password instead */}
-          <p className="mt-0.5 sm:mt-1">
-            <span className="whitespace-nowrap">{DEMO.email}</span> / <span className="whitespace-nowrap">{DEMO.password}</span>
-          </p>
-        </div>
+      <div className="mt-4 rounded-[var(--radius-field)] border border-dashed border-line-strong p-3.5 text-[13px] text-ink-2">
+        <p className="font-medium text-ink">Demo account</p>
+        <p className="mt-1">
+          {DEMO.email} / {DEMO.password}
+        </p>
         <button
           type="button"
           onClick={() => {
             setValue('email', DEMO.email, { shouldValidate: true });
             setValue('password', DEMO.password, { shouldValidate: true });
           }}
-          className="shrink-0 rounded-md bg-teal-soft px-2.5 py-1.5 font-medium text-teal-strong hover:text-teal sm:mt-2 sm:bg-transparent sm:p-0 sm:text-teal sm:hover:text-teal-strong"
+          className="mt-2 font-medium text-teal hover:text-teal-strong"
         >
-          Fill in<span className="hidden sm:inline"> demo account</span>
+          Fill in demo account
         </button>
       </div>
     </form>
