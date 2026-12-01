@@ -61,12 +61,12 @@ export default function LoginPage() {
       {/* Phone: headline on top, form as a bottom sheet.
           Desktop: headline left, card right, using the full width of the screen. */}
       <main className="relative z-10 flex flex-1 flex-col justify-between lg:flex-row lg:items-center lg:gap-16 lg:px-[clamp(48px,7vw,120px)] lg:pb-10">
-        <section className="px-5 pt-4 pb-10 text-white sm:px-8 lg:max-w-[540px] lg:p-0">
+        <section className="px-5 pt-2 pb-8 text-white sm:px-8 sm:pt-4 sm:pb-10 lg:-mt-24 lg:max-w-[540px] lg:p-0">
           <p className="hidden items-center gap-2 text-sm font-semibold text-[#8ff0cf] lg:flex">
             <span className="size-2 rounded-full bg-[#8ff0cf] shadow-[0_0_0_5px_rgb(143_240_207/0.18)]" aria-hidden />
             Admin portal
           </p>
-          <h1 className="max-w-[18ch] text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[36px] lg:mt-5 lg:text-[clamp(40px,4.4vw,60px)] lg:leading-[1.04] lg:tracking-[-0.03em]">
+          <h1 className="max-w-[18ch] text-[25px] leading-[1.12] font-semibold tracking-[-0.02em] sm:text-[36px] lg:mt-5 lg:text-[clamp(40px,4.4vw,60px)] lg:leading-[1.04] lg:tracking-[-0.03em]">
             Every doctor, every patient, one place.
           </h1>
           <p className="mt-5 hidden max-w-[440px] text-[17px] leading-relaxed text-white/65 lg:block">
@@ -74,10 +74,10 @@ export default function LoginPage() {
           </p>
         </section>
 
-        <div className="w-full animate-[sheet-up_420ms_cubic-bezier(0.2,0.8,0.2,1)_both] sm:mx-auto sm:mb-10 sm:max-w-[480px] lg:mx-0 lg:mb-0 lg:max-w-[460px] lg:shrink-0">
-          <div className="rounded-t-[26px] bg-surface px-5 pt-7 pb-[max(28px,env(safe-area-inset-bottom))] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.5)] sm:rounded-[22px] sm:border sm:border-white/10 sm:p-9 lg:p-11 lg:pb-9 lg:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.55)] lg:[&_button[type=submit]]:h-[50px] lg:[&_button[type=submit]]:text-[15px] lg:[&_input]:h-12 lg:[&_input]:text-[15px]">
-            <h2 className="text-2xl leading-tight font-semibold tracking-[-0.02em] text-ink lg:text-[30px]">Welcome back</h2>
-            <p className="mt-1.5 text-[13.5px] text-ink-2 lg:text-[15px]">Sign in to manage doctors, patients and the clinic dashboard.</p>
+        <div className="w-full animate-[sheet-up_420ms_cubic-bezier(0.2,0.8,0.2,1)_both] sm:mx-auto sm:mb-10 sm:max-w-[480px] lg:mx-0 lg:mr-10 lg:mb-0 lg:max-w-[460px] lg:shrink-0 xl:mr-[180px]">
+          <div className="rounded-t-[24px] bg-surface px-5 pt-5 pb-[max(20px,env(safe-area-inset-bottom))] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.5)] sm:rounded-[22px] sm:border sm:border-white/10 sm:p-9 lg:p-11 lg:pb-9 lg:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.55)] lg:[&_button[type=submit]]:h-[50px] lg:[&_button[type=submit]]:text-[15px] lg:[&_input]:h-12 lg:[&_input]:text-[15px]">
+            <h2 className="text-[22px] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-2xl lg:text-[30px]">Welcome back</h2>
+            <p className="mt-1.5 hidden text-sm text-ink-2 sm:block lg:text-[15px]">Sign in to manage doctors, patients and the clinic dashboard.</p>
             <Suspense>
               <LoginForm />
             </Suspense>
