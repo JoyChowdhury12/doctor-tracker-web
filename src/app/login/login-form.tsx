@@ -30,11 +30,15 @@ export function LoginForm() {
   // awake by the time the user has typed their password.
   useEffect(() => {
     let cancelled = false;
-    const slow = setTimeout(() => !cancelled && setServerState('waking'), 2500);
+    // Only switch to "waking" if the server still hasn't answered after 2.5 s
+    const slow = setTimeout(() => {
+      if (!cancelled) setServerState((s) => (s === 'checking' ? 'waking' : s));
+    }, 2500);
     const ping = async (attempt = 0): Promise<void> => {
       try {
         const res = await fetch('/api/health', { cache: 'no-store' });
         if (res.ok) {
+          clearTimeout(slow);
           if (!cancelled) setServerState('ready');
           return;
         }

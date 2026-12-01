@@ -4,8 +4,8 @@ An admin portal for managing doctors and their patients, with a dashboard showin
 
 | | |
 |---|---|
-| **Live app** | __LIVE_WEB_URL__ |
-| **Live API** | __LIVE_API_URL__ |
+| **Live app** | https://doctor-tracker-web-sable.vercel.app |
+| **Live API** | https://doctor-tracker-api-01su.onrender.com |
 | **Backend repo** | https://github.com/JoyChowdhury12/doctor-tracker-api |
 | **Demo login** | `admin@doctortracker.com` / `Admin@12345` (the login page also has a "Fill in demo account" button) |
 
