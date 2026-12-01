@@ -229,6 +229,12 @@ body {
   to { transform: translate(-50%, -48%) scale(0.97); opacity: 0; }
 }
 
+/* Login form rises into place (bottom sheet on phones, card on desktop) */
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 @keyframes pop-down {
   from { transform: translateY(-4px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }

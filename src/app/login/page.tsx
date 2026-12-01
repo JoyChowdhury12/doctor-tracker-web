@@ -25,18 +25,19 @@ const TRACE = ecgPath(5);
 export default function LoginPage() {
   return (
     <div className="monitor-grid relative flex min-h-dvh flex-col overflow-hidden bg-[#0c302a] dark:bg-[#07140f]">
-      {/* Soft vignette so the card reads as the focal point */}
+      {/* Soft vignette keeps the eye on the content */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgb(0_0_0/0.35)_100%)]"
       />
 
-      {/* The monitor trace: a faint full line plus a bright segment sweeping across */}
+      {/* The monitor trace: a faint full line plus a bright segment sweeping across.
+          On phones it runs through the open area above the sign-in sheet. */}
       <svg
         aria-hidden
         viewBox="0 0 2000 200"
         preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-x-0 top-1/2 h-[200px] w-full -translate-y-1/2 sm:h-[240px]"
+        className="pointer-events-none absolute inset-x-0 top-[34%] h-[170px] w-full -translate-y-1/2 sm:h-[220px] lg:top-1/2 lg:h-[240px]"
       >
         <path d={TRACE} fill="none" stroke="#7fd4b9" strokeOpacity="0.12" strokeWidth="2" strokeLinejoin="round" />
         <path
@@ -57,16 +58,30 @@ export default function LoginPage() {
         <ThemeToggle />
       </header>
 
-      <main className="relative z-10 flex flex-1 items-center justify-center px-4 py-8">
-        <div className="w-full max-w-[420px] animate-[pop-down_400ms_ease-out_both]">
-          <div className="rounded-[20px] border border-white/10 bg-surface p-7 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.55)] sm:p-9">
-            <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.02em] text-ink">Welcome back</h1>
-            <p className="mt-1.5 text-sm text-ink-2">Sign in to manage doctors, patients and the clinic dashboard.</p>
+      {/* Phone: headline on top, form as a bottom sheet.
+          Desktop: headline left, card right, using the full width of the screen. */}
+      <main className="relative z-10 flex flex-1 flex-col justify-between lg:flex-row lg:items-center lg:gap-16 lg:px-[clamp(48px,7vw,120px)] lg:pb-10">
+        <section className="px-5 pt-4 pb-10 text-white sm:px-8 lg:max-w-[540px] lg:p-0">
+          <p className="hidden items-center gap-2 text-sm font-semibold text-[#8ff0cf] lg:flex">
+            <span className="size-2 rounded-full bg-[#8ff0cf] shadow-[0_0_0_5px_rgb(143_240_207/0.18)]" aria-hidden />
+            Admin portal
+          </p>
+          <h1 className="max-w-[18ch] text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[36px] lg:mt-5 lg:text-[clamp(40px,4.4vw,60px)] lg:leading-[1.04] lg:tracking-[-0.03em]">
+            Every doctor, every patient, one place.
+          </h1>
+          <p className="mt-5 hidden max-w-[440px] text-[17px] leading-relaxed text-white/65 lg:block">
+            Keep doctor records and patient lists up to date, and see admissions and critical cases as they happen.
+          </p>
+        </section>
+
+        <div className="w-full animate-[sheet-up_420ms_cubic-bezier(0.2,0.8,0.2,1)_both] sm:mx-auto sm:mb-10 sm:max-w-[480px] lg:mx-0 lg:mb-0 lg:max-w-[460px] lg:shrink-0">
+          <div className="rounded-t-[26px] bg-surface px-5 pt-7 pb-[max(28px,env(safe-area-inset-bottom))] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.5)] sm:rounded-[22px] sm:border sm:border-white/10 sm:p-9 lg:p-11 lg:pb-9 lg:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.55)] lg:[&_button[type=submit]]:h-[50px] lg:[&_button[type=submit]]:text-[15px] lg:[&_input]:h-12 lg:[&_input]:text-[15px]">
+            <h2 className="text-2xl leading-tight font-semibold tracking-[-0.02em] text-ink lg:text-[30px]">Welcome back</h2>
+            <p className="mt-1.5 text-[13.5px] text-ink-2 lg:text-[15px]">Sign in to manage doctors, patients and the clinic dashboard.</p>
             <Suspense>
               <LoginForm />
             </Suspense>
           </div>
-          <p className="mt-6 text-center text-[13px] text-white/55">Every doctor, every patient, one place.</p>
         </div>
       </main>
     </div>

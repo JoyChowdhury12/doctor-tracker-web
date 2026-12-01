@@ -69,7 +69,7 @@ export function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="mt-8 flex flex-col gap-4" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="mt-6 flex flex-col gap-3.5 lg:mt-8 lg:gap-4" noValidate>
       {error && (
         <div role="alert" className="rounded-[var(--radius-field)] border border-critical/30 bg-critical/8 px-3.5 py-2.5 text-sm text-critical">
           {error}
@@ -110,7 +110,7 @@ export function LoginForm() {
         {serverState === 'waking' && 'Waking the server up. This can take up to a minute on free hosting.'}
       </p>
 
-      <div className="mt-4 rounded-[var(--radius-field)] border border-dashed border-line-strong p-3.5 text-[13px] text-ink-2">
+      <div className="mt-2 rounded-[var(--radius-field)] border border-dashed border-line-strong px-3.5 py-3 text-[12.5px] text-ink-2 lg:mt-4 lg:p-3.5 lg:text-[13px]">
         <p className="font-medium text-ink">Demo account</p>
         <p className="mt-1">
           {DEMO.email} / {DEMO.password}
