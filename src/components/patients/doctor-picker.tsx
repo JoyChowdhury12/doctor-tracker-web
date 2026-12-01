@@ -59,7 +59,7 @@ export function DoctorPicker({
         <Popover.Content
           align="start"
           sideOffset={6}
-          className="z-[60] w-[var(--radix-popover-trigger-width)] min-w-72 rounded-[var(--radius-field)] border border-line bg-surface shadow-[0_12px_32px_-12px_rgb(var(--shadow)/0.3)] data-[state=open]:animate-[pop-down_120ms_ease-out]"
+          className="z-[60] w-[var(--radix-popover-trigger-width)] min-w-72 rounded-[var(--radius-field)] border border-line bg-surface shadow-[0_12px_32px_-12px_rgb(var(--shadow)/0.3)] data-[state=open]:animate-[pop-down_120ms_ease-out] data-[state=closed]:animate-[fade-out_100ms_ease-in]"
         >
           <div className="relative border-b border-line">
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-3" />

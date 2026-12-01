@@ -6,12 +6,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { memo } from 'react';
 import type { Doctor } from '@/lib/types';
-import { formatDate, formatPhone } from '@/lib/utils';
+import { cn, formatDate, formatPhone } from '@/lib/utils';
 import { Avatar, Skeleton } from '../ui/misc';
 
 interface Props {
   doctors?: Doctor[];
   loading: boolean;
+  highlightId?: string;
   onEdit: (d: Doctor) => void;
   onDelete: (d: Doctor) => void;
 }
@@ -46,7 +47,7 @@ function RowMenu({ doctor, onEdit, onDelete }: { doctor: Doctor } & Pick<Props, 
 }
 
 /** memo: re-renders only when the rows or handlers change, not on every keystroke in the search box */
-export const DoctorTable = memo(function DoctorTable({ doctors, loading, onEdit, onDelete }: Props) {
+export const DoctorTable = memo(function DoctorTable({ doctors, loading, highlightId, onEdit, onDelete }: Props) {
   const router = useRouter();
 
   if (!doctors) {
@@ -79,7 +80,7 @@ export const DoctorTable = memo(function DoctorTable({ doctors, loading, onEdit,
         </thead>
         <tbody className="divide-y divide-line">
           {doctors.map((d) => (
-            <tr key={d._id} onClick={() => router.push(`/doctors/${d._id}`)} className="cursor-pointer hover:bg-canvas/70">
+            <tr key={d._id} onClick={() => router.push(`/doctors/${d._id}`)} className={cn('cursor-pointer transition-colors hover:bg-canvas/70', d._id === highlightId && 'animate-row-flash')}>
               <td className="py-3 pr-3 pl-5">
                 <div className="flex items-center gap-3">
                   <Avatar name={d.name} />
@@ -109,7 +110,7 @@ export const DoctorTable = memo(function DoctorTable({ doctors, loading, onEdit,
       {/* Mobile: stacked rows */}
       <ul className="divide-y divide-line md:hidden">
         {doctors.map((d) => (
-          <li key={d._id} className="flex items-start gap-3 px-4 py-3.5">
+          <li key={d._id} className={cn('flex items-start gap-3 px-4 py-3.5', d._id === highlightId && 'animate-row-flash')}>
             <Avatar name={d.name} />
             <Link href={`/doctors/${d._id}`} className="min-w-0 flex-1">
               <span className="block truncate font-medium text-ink">{d.name}</span>

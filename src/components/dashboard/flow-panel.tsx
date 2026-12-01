@@ -6,7 +6,7 @@ import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip,
 import type { DashboardData, Trend } from '@/lib/types';
 import { useCountUp } from '@/lib/hooks/use-count-up';
 import { cn, formatNumber } from '@/lib/utils';
-import { Panel, Skeleton } from '../ui/misc';
+import { Panel, Skeleton, StatusDot } from '../ui/misc';
 
 const PERIOD_LABEL = { '7d': 'last 7 days', '30d': 'last 30 days', '90d': 'last 90 days', '12m': 'last 12 months' };
 
@@ -24,11 +24,14 @@ function TrendNote({ trend }: { trend: Trend }) {
   );
 }
 
-function Kpi({ label, value, note }: { label: string; value: number; note: React.ReactNode }) {
+function Kpi({ label, value, note, live }: { label: string; value: number; note: React.ReactNode; live?: boolean }) {
   const shown = useCountUp(value);
   return (
     <div className="min-w-0 px-5 py-4 sm:py-5">
-      <dt className="text-[13px] text-ink-2">{label}</dt>
+      <dt className="flex items-center gap-2 text-[13px] text-ink-2">
+        {label}
+        {live && value > 0 && <StatusDot condition="critical" className="size-2" />}
+      </dt>
       <dd className="mt-1 text-[32px] leading-none font-semibold tracking-[-0.03em] text-ink" aria-label={formatNumber(value)}>
         {formatNumber(Math.round(shown))}
       </dd>
@@ -97,6 +100,7 @@ export function FlowPanel({ data, loading }: { data?: DashboardData; loading: bo
         <Kpi label={`Admitted, ${period}`} value={totals.newPatients.current} note={<TrendNote trend={totals.newPatients} />} />
         <Kpi
           label="Critical right now"
+          live
           value={totals.critical}
           note={totals.patients ? `${((totals.critical / totals.patients) * 100).toFixed(1)}% of all patients` : '—'}
         />

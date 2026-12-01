@@ -32,9 +32,10 @@ interface Props {
   doctor?: Doctor; // present → edit mode
   hospitals?: string[];
   onCreated?: (doctor: Doctor) => void;
+  onSaved?: (id: string) => void;
 }
 
-export function DoctorForm({ open, onOpenChange, doctor, hospitals = [], onCreated }: Props) {
+export function DoctorForm({ open, onOpenChange, doctor, hospitals = [], onCreated, onSaved }: Props) {
   const isEdit = !!doctor;
   const create = useCreateDoctor();
   const update = useUpdateDoctor(doctor?._id ?? '');
@@ -49,10 +50,12 @@ export function DoctorForm({ open, onOpenChange, doctor, hospitals = [], onCreat
       if (isEdit) {
         await update.mutateAsync(values);
         toast.success('Doctor updated');
+        onSaved?.(doctor._id);
       } else {
         const created = await create.mutateAsync(values);
         toast.success(`${created.name} added`);
         onCreated?.(created);
+        onSaved?.(created._id);
       }
       onOpenChange(false);
     } catch (err) {

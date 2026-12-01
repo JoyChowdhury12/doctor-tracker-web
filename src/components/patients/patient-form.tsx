@@ -37,6 +37,7 @@ interface Props {
   onOpenChange: (open: boolean) => void;
   patient?: Patient; // edit mode
   fixedDoctor?: DoctorRef; // adding from a doctor's page → doctor is preset and locked
+  onSaved?: (id: string) => void;
 }
 
 const empty = (doctor?: DoctorRef): FormIn => ({
@@ -53,7 +54,7 @@ const empty = (doctor?: DoctorRef): FormIn => ({
   doctor: doctor as DoctorRef,
 });
 
-export function PatientForm({ open, onOpenChange, patient, fixedDoctor }: Props) {
+export function PatientForm({ open, onOpenChange, patient, fixedDoctor, onSaved }: Props) {
   const isEdit = !!patient;
   const create = useCreatePatient(fixedDoctor?._id);
   const update = useUpdatePatient();
@@ -89,9 +90,11 @@ export function PatientForm({ open, onOpenChange, patient, fixedDoctor }: Props)
       if (isEdit) {
         await update.mutateAsync({ id: patient._id, input });
         toast.success('Patient updated');
+        onSaved?.(patient._id);
       } else {
         const created = await create.mutateAsync(input);
         toast.success(`${created.name} added${fixedDoctor ? ` to ${fixedDoctor.name}` : ''}`);
+        onSaved?.(created._id);
       }
       onOpenChange(false);
     } catch (err) {

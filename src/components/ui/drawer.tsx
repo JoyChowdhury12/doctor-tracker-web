@@ -17,8 +17,8 @@ export function Drawer({ open, onOpenChange, title, description, children, foote
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-[#0f3d35]/40 dark:bg-black/60 backdrop-blur-[2px] data-[state=open]:animate-[fade-in_150ms_ease-out]" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[520px] flex-col bg-surface shadow-[-12px_0_40px_-12px_rgb(var(--shadow)/0.25)] focus:outline-none data-[state=open]:animate-[slide-in_220ms_cubic-bezier(0.2,0.8,0.2,1)]">
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-[#0f3d35]/40 dark:bg-black/60 backdrop-blur-[2px] data-[state=open]:animate-[fade-in_150ms_ease-out] data-[state=closed]:animate-[fade-out_160ms_ease-in]" />
+        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[520px] flex-col bg-surface shadow-[-12px_0_40px_-12px_rgb(var(--shadow)/0.25)] focus:outline-none data-[state=open]:animate-[slide-in_220ms_cubic-bezier(0.2,0.8,0.2,1)] data-[state=closed]:animate-[slide-out_170ms_ease-in]">
           <header className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
             <div>
               <Dialog.Title className="text-lg font-semibold text-ink">{title}</Dialog.Title>

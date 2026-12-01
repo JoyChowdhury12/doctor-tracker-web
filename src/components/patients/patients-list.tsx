@@ -75,6 +75,7 @@ export function PatientsList({ doctor, addOpen, onAddOpenChange }: Props) {
 
   const [editing, setEditing] = useState<Patient | undefined>();
   const [deleting, setDeleting] = useState<Patient | undefined>();
+  const [highlightId, setHighlightId] = useState<string>();
 
   // The drawer is open when editing a row, or when the parent's "Add patient" button was pressed
   const formOpen = !!editing || !!addOpen;
@@ -143,7 +144,7 @@ export function PatientsList({ doctor, addOpen, onAddOpenChange }: Props) {
             />
           )
         ) : (
-          <PatientTable patients={data?.data} loading={isFetching && !isPending} showDoctor={!scoped} deleteLabel={deleteLabel} onEdit={onEdit} onDelete={onDelete} />
+          <PatientTable highlightId={highlightId} patients={data?.data} loading={isFetching && !isPending} showDoctor={!scoped} deleteLabel={deleteLabel} onEdit={onEdit} onDelete={onDelete} />
         )}
 
         {data && !isEmpty && (
@@ -151,7 +152,7 @@ export function PatientsList({ doctor, addOpen, onAddOpenChange }: Props) {
         )}
       </Panel>
 
-      <PatientForm open={formOpen} onOpenChange={onFormOpenChange} patient={editing} fixedDoctor={editing ? undefined : doctor} />
+      <PatientForm onSaved={setHighlightId} open={formOpen} onOpenChange={onFormOpenChange} patient={editing} fixedDoctor={editing ? undefined : doctor} />
 
       <ConfirmDialog
         open={!!deleting}

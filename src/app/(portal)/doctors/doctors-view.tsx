@@ -42,6 +42,7 @@ export function DoctorsView() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Doctor | undefined>();
   const [deleting, setDeleting] = useState<Doctor | undefined>();
+  const [highlightId, setHighlightId] = useState<string>();
 
   // Stable callbacks so the memoised table doesn't re-render needlessly
   const onEdit = useCallback((d: Doctor) => {
@@ -111,7 +112,7 @@ export function DoctorsView() {
             <EmptyState icon={<Stethoscope className="size-5" />} title="No doctors yet" description="Add your first doctor, then add patients under them." action={<Button onClick={() => setFormOpen(true)}><Plus className="size-4" /> Add doctor</Button>} />
           )
         ) : (
-          <DoctorTable doctors={data?.data} loading={isFetching && !isPending} onEdit={onEdit} onDelete={onDelete} />
+          <DoctorTable highlightId={highlightId} doctors={data?.data} loading={isFetching && !isPending} onEdit={onEdit} onDelete={onDelete} />
         )}
 
         {data && !isEmpty && (
@@ -119,7 +120,7 @@ export function DoctorsView() {
         )}
       </Panel>
 
-      <DoctorForm open={formOpen} onOpenChange={setFormOpen} doctor={editing} hospitals={facets?.hospitals} />
+      <DoctorForm onSaved={setHighlightId} open={formOpen} onOpenChange={setFormOpen} doctor={editing} hospitals={facets?.hospitals} />
 
       <ConfirmDialog
         open={!!deleting}

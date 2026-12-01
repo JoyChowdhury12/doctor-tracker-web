@@ -4,7 +4,7 @@ import { Pencil, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { memo } from 'react';
 import type { Patient } from '@/lib/types';
-import { formatDate, formatPhone } from '@/lib/utils';
+import { cn, formatDate, formatPhone } from '@/lib/utils';
 import { Avatar, ConditionBadge, Skeleton } from '../ui/misc';
 
 interface Props {
@@ -12,6 +12,7 @@ interface Props {
   loading: boolean;
   showDoctor: boolean;
   deleteLabel: string;
+  highlightId?: string;
   onEdit: (p: Patient) => void;
   onDelete: (p: Patient) => void;
 }
@@ -31,7 +32,7 @@ function Actions({ patient, onEdit, onDelete, deleteLabel }: { patient: Patient 
   );
 }
 
-export const PatientTable = memo(function PatientTable({ patients, loading, showDoctor, deleteLabel, onEdit, onDelete }: Props) {
+export const PatientTable = memo(function PatientTable({ patients, loading, showDoctor, deleteLabel, highlightId, onEdit, onDelete }: Props) {
   if (!patients) {
     return (
       <div className="divide-y divide-line">
@@ -62,7 +63,7 @@ export const PatientTable = memo(function PatientTable({ patients, loading, show
         </thead>
         <tbody className="divide-y divide-line">
           {patients.map((p) => (
-            <tr key={p._id} className="hover:bg-canvas/70">
+            <tr key={p._id} className={cn('transition-colors hover:bg-canvas/70', p._id === highlightId && 'animate-row-flash')}>
               <td className="py-3 pr-3 pl-5">
                 <div className="flex items-center gap-3">
                   <Avatar name={p.name} />
@@ -103,7 +104,7 @@ export const PatientTable = memo(function PatientTable({ patients, loading, show
 
       <ul className="divide-y divide-line md:hidden">
         {patients.map((p) => (
-          <li key={p._id} className="flex items-start gap-3 px-4 py-3.5">
+          <li key={p._id} className={cn('flex items-start gap-3 px-4 py-3.5', p._id === highlightId && 'animate-row-flash')}>
             <Avatar name={p.name} />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

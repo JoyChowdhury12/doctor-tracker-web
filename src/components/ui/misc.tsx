@@ -2,14 +2,50 @@ import { CONDITION_MAP } from '@/lib/constants';
 import type { Condition } from '@/lib/types';
 import { cn, initials } from '@/lib/utils';
 
+const CONDITION_HINT: Record<Condition, string> = {
+  critical: 'Critical: needs immediate attention',
+  under_observation: 'Under observation: being monitored closely',
+  recovering: 'Recovering: improving under treatment',
+  stable: 'Stable: condition is under control',
+  discharged: 'Discharged: has left care',
+};
+
+/**
+ * Motion carries meaning: only conditions that need attention move.
+ * Critical pulses like a monitor alarm, under-observation breathes slowly,
+ * everything else stays still so urgent rows stand out in a long list.
+ */
+export function StatusDot({ condition, className }: { condition: Condition; className?: string }) {
+  const color = CONDITION_MAP[condition].color;
+  if (condition === 'critical') {
+    return (
+      <span className={cn('relative flex size-1.5 shrink-0', className)} aria-hidden>
+        <span className="absolute inline-flex size-full animate-ping rounded-full opacity-75 motion-reduce:hidden" style={{ backgroundColor: color }} />
+        <span className="relative inline-flex size-full rounded-full" style={{ backgroundColor: color }} />
+      </span>
+    );
+  }
+  return (
+    <span
+      className={cn('size-1.5 shrink-0 rounded-full', condition === 'under_observation' && 'animate-breathe', className)}
+      style={{ backgroundColor: color }}
+      aria-hidden
+    />
+  );
+}
+
 export function ConditionBadge({ condition, className }: { condition: Condition; className?: string }) {
   const c = CONDITION_MAP[condition];
   return (
     <span
-      className={cn('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap', className)}
-      style={{ color: c.color, backgroundColor: `color-mix(in srgb, ${c.color} 12%, transparent)` }}
+      title={CONDITION_HINT[condition]}
+      className={cn(
+        'inline-flex cursor-default items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap transition-[background-color] duration-200 hover:bg-[color-mix(in_srgb,var(--badge)_20%,transparent)]',
+        className,
+      )}
+      style={{ color: c.color, backgroundColor: `color-mix(in srgb, ${c.color} 12%, transparent)`, '--badge': c.color } as React.CSSProperties}
     >
-      <span className="size-1.5 rounded-full" style={{ backgroundColor: c.color }} aria-hidden />
+      <StatusDot condition={condition} />
       {c.label}
     </span>
   );
