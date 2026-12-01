@@ -27,10 +27,13 @@ export default function LoginPage() {
         <p className="text-[13px] text-white/45">Admin portal</p>
       </aside>
 
-      <main className="relative flex flex-col justify-center px-6 py-12 sm:px-12">
-        <ThemeToggle tone="onLight" className="absolute top-5 right-5" />
-        <div className="mx-auto w-full max-w-sm">
-          <Logo className="mb-10 text-ink lg:hidden" />
+      <main className="relative flex flex-col px-5 pt-4 pb-10 sm:px-12 lg:py-12">
+        {/* Phones/tablets: brand and theme toggle share one top bar. Desktop: brand lives in the green panel. */}
+        <header className="flex items-center justify-between lg:absolute lg:top-5 lg:right-5">
+          <Logo className="text-ink lg:hidden" />
+          <ThemeToggle tone="onLight" />
+        </header>
+        <div className="mx-auto my-auto w-full max-w-sm pt-10 pb-14 lg:py-0">
           <h2 className="text-2xl font-semibold tracking-[-0.015em] text-ink">Sign in</h2>
           <p className="mt-1.5 text-sm text-ink-2">Use your admin account to open the portal.</p>
           <Suspense>
