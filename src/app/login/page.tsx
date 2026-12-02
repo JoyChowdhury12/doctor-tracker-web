@@ -46,7 +46,7 @@ export default function LoginPage() {
           <Logo className="text-ink lg:hidden" />
           <ThemeToggle tone="onLight" />
         </header>
-        <div className="mx-auto my-auto w-full max-w-sm pt-10 pb-14 lg:w-[420px] lg:max-w-none lg:rounded-[20px] lg:bg-surface lg:px-8 lg:py-8 lg:shadow-[0_24px_60px_rgb(var(--shadow)/0.14),0_2px_6px_rgb(var(--shadow)/0.06)]">
+        <div className="mx-auto my-auto w-full max-w-sm pt-10 pb-14 lg:w-[420px] lg:max-w-none lg:rounded-[20px] lg:bg-surface lg:px-8 lg:py-8 lg:shadow-[0_24px_60px_rgb(var(--shadow)/0.14),0_2px_6px_rgb(var(--shadow)/0.06)] login-card">
           <h2 className="text-2xl font-semibold tracking-[-0.025em] text-ink">Sign in</h2>
           <p className="mt-1.5 text-sm text-ink-2">Use your admin account to open the portal.</p>
           <Suspense>

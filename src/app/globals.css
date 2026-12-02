@@ -199,6 +199,16 @@ body {
 .sora-font {
   font-family: 'Sora Variable', var(--font-sans);
 }
+/* Dark mode: soft mint edge and glow so the sign-in card stands off the background */
+@media (min-width: 64rem) {
+  .dark .login-card {
+    border: 1px solid rgb(127 212 185 / 0.22);
+    box-shadow:
+      0 0 0 4px rgb(127 212 185 / 0.04),
+      0 24px 60px rgb(0 0 0 / 0.45),
+      0 0 50px rgb(127 212 185 / 0.07);
+  }
+}
 .monitor-grid {
   background-image:
     linear-gradient(rgb(127 212 185 / 0.07) 1px, transparent 1px),
