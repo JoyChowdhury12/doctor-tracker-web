@@ -22,6 +22,7 @@ export function LoginForm() {
   const params = useSearchParams();
   const [error, setError] = useState<string | null>(params.get('expired') ? 'Your session expired. Sign in again to continue.' : null);
   const [showPassword, setShowPassword] = useState(false);
+  const [remember, setRemember] = useState(true);
   const [serverState, setServerState] = useState<'checking' | 'ready' | 'waking'>('checking');
 
   const { register, handleSubmit, setValue, formState } = useForm<Values>({ resolver: zodResolver(schema) });
@@ -58,7 +59,7 @@ export function LoginForm() {
   const onSubmit = async (values: Values) => {
     setError(null);
     try {
-      await api.post('/auth/login', values);
+      await api.post('/auth/login', { ...values, remember });
       const next = params.get('next');
       // Only allow internal redirects
       // Full page load (not client navigation) so the proxy sees the new cookie and no stale cache survives
@@ -69,7 +70,7 @@ export function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="mt-8 flex flex-col gap-4" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="mt-5 flex flex-col gap-3.5 sm:mt-6 sm:gap-4 lg:mt-5 lg:gap-3.5" noValidate>
       {error && (
         <div role="alert" className="rounded-[var(--radius-field)] border border-critical/30 bg-critical/8 px-3.5 py-2.5 text-sm text-critical">
           {error}
@@ -96,13 +97,23 @@ export function LoginForm() {
         )}
       </Field>
 
-      <Button type="submit" loading={formState.isSubmitting} className="mt-2 h-11 w-full justify-center">
+      <label className="-mt-0.5 flex w-fit cursor-pointer items-center gap-2 text-[13px] text-ink-2 select-none">
+        <input
+          type="checkbox"
+          checked={remember}
+          onChange={(e) => setRemember(e.target.checked)}
+          className="size-4 cursor-pointer rounded accent-teal"
+        />
+        Remember me
+      </label>
+
+      <Button type="submit" loading={formState.isSubmitting} className="mt-1 h-11 w-full justify-center">
         Sign in
       </Button>
 
       <p className="flex items-center gap-2 text-xs text-ink-3" aria-live="polite">
         <span
-          className={`size-1.5 rounded-full ${serverState === 'ready' ? 'bg-stable' : 'animate-pulse bg-observation'}`}
+          className={`size-1.5 shrink-0 rounded-full ${serverState === 'ready' ? 'bg-stable' : 'animate-pulse bg-observation'}`}
           aria-hidden
         />
         {serverState === 'ready' && 'Server is ready'}
@@ -110,7 +121,7 @@ export function LoginForm() {
         {serverState === 'waking' && 'Waking the server up. This can take up to a minute on free hosting.'}
       </p>
 
-      <div className="mt-4 rounded-[var(--radius-field)] border border-dashed border-line-strong p-3.5 text-[13px] text-ink-2">
+      <div className="mt-2 rounded-[var(--radius-field)] border border-dashed border-line-strong p-3.5 text-[13px] text-ink-2">
         <p className="font-medium text-ink">Demo account</p>
         <p className="mt-1">
           {DEMO.email} / {DEMO.password}

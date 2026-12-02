@@ -53,7 +53,8 @@ export function HeartbeatMonitor({ className }: { className?: string }) {
     <div className={cn('relative', className)}>
       <div className="mb-3 flex items-center gap-2 text-sm text-white/70" aria-hidden>
         <Heart
-          className={cn('size-4 fill-[#8ff0cf] text-[#8ff0cf] transition-transform duration-150', flare ? 'scale-125' : 'scale-100')}
+          className="animate-heart size-4 fill-[#8ff0cf] text-[#8ff0cf] drop-shadow-[0_0_6px_rgb(143_240_207/0.8)]"
+          style={{ animationDuration: `${(60 / bpm).toFixed(2)}s` }}
         />
         <span className="font-semibold text-white tabular-nums">{bpm}</span>
         <span>bpm</span>
